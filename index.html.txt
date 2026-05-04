@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lucky Block Game</title>
+  <style>
+    body { font-family: Arial; text-align: center; background: #111; color: white; }
+    button { padding: 10px; margin: 10px; }
+  </style>
+</head>
+<body>
+
+<h1>🎲 Lucky Block Game</h1>
+
+<p>XD: <span id="xd">10000</span></p>
+<p>GG: <span id="gg">0</span></p>
+
+<button onclick="openBlock()">Open Block</button>
+<button onclick="convert()">Convert XD → GG</button>
+
+<p id="result"></p>
+
+<script>
+let xd = 10000;
+let gg = 0;
+
+function update() {
+  document.getElementById("xd").innerText = xd;
+  document.getElementById("gg").innerText = gg;
+}
+
+function openBlock() {
+  let rand = Math.random();
+
+  let result = "";
+  let value = 1000;
+
+  if (rand < 0.60) result = "Normal";
+  else if (rand < 0.80) { result = "Gold"; value *= 1.5; }
+  else if (rand < 0.95) { result = "Diamond"; value *= 2; }
+  else { result = "🌈 Rainbow"; value *= 10; }
+
+  xd += value;
+  document.getElementById("result").innerText = "You got: " + result + " +" + value + " XD";
+  update();
+}
+
+function convert() {
+  if (xd >= 10000) {
+    xd -= 10000;
+    gg += 1;
+    update();
+  }
+}
+
+update();
+</script>
+
+</body>
+</html>
